@@ -393,7 +393,7 @@ A specific algorithm can be loaded for use using the `algorithm` command on the 
 
 A single-tier CA is used for each algorithm, so only end-entity (leaf) certificates are exchanged during authentication. This keeps the lab simple, and reflects how a real deployment would likely behave: a mechanism such as EST (RFC 7030) or another out-of-band trust-anchor distribution would typically pre-provision the CA, removing the need to send intermediate certificates in-band.
 
-**Latency** can be introduced on the RadSec leg between the **Proxy** and **Authentication Server** with the `latency` command. The benchmarks in *Test Results* run it on one VM only, delaying that VM's outbound RadSec, so each upstream round-trip crosses the delayed direction once — the `RTT` column is that single delay. Running `latency` on *both* VMs delays both directions and doubles the per-round-trip cost.
+**Latency** can be introduced on the RadSec leg between the **Proxy** and **Authentication Server** with the `latency` command. The benchmarks in *Test Results* run it on one VM only, delaying that VM's outbound RadSec, so each upstream round-trip crosses the delayed direction once — the `RTT` column is that single delay. Running `latency` on *both* VMs delays both directions and doubles the per-round-trip cost. Where the peer can't run `latency` (e.g. a real AP), `latency set-inbound <ms>` delays inbound RadSec on the local VM instead, via an IFB device.
 
 The `freeradius-pqc`, `radsecproxy`, and `eap-accel` processes must be started manually in separate shells for clear visibility of logs during test runs.
 

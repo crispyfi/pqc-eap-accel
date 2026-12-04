@@ -72,9 +72,12 @@ Introduce latency for outbound RadSec traffic.
 
 ```bash
 latency set 50        # 50ms outbound
+latency set-inbound 50  # 50ms inbound (via an IFB device)
 latency show
-latency clear
+latency clear         # clears outbound + inbound
 ```
+`set-inbound` is useful when the RadSec peer (e.g. a real AP) can't run `latency` itself.
+
 To better simulate real-world latency, outbound latency should also be set on the proxy.
 
 Use `latency set 50` on the auth server and proxy to simulate 100ms real-world latency as you would see with ping.
